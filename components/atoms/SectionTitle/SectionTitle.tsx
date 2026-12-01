@@ -1,18 +1,16 @@
 type SectionTitleProps = {
-  subtitle: string;
-  titlePart1: string;
-  titlePart2: string;
+  id: string;
+  title: string;
+  subtitle?: string;
 };
 
-export function SectionTitle({ subtitle, titlePart1, titlePart2 }: SectionTitleProps) {
+export function SectionTitle({ id, title, subtitle }: SectionTitleProps) {
   return (
-    <div className="text-center mb-16">
-      <p className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-3">
-        {subtitle}
-      </p>
-      <h2 className="text-4xl sm:text-5xl font-extrabold text-white">
-        {titlePart1} <span className="section-title-gradient">{titlePart2}</span>
+    <div className="mb-12">
+      <h2 id={id} className="text-3xl sm:text-4xl font-medium tracking-tight text-text-primary">
+        {title}
       </h2>
+      {subtitle && <p className="mt-3 max-w-xl text-base text-text-secondary">{subtitle}</p>}
     </div>
   );
 }

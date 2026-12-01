@@ -7,8 +7,6 @@ import { IoLogoFirebase } from 'react-icons/io5';
 export const skills = [
   {
     category: 'Frontend',
-    icon: '🖥️',
-    color: 'from-sky-500 to-blue-600',
     items: [
       { name: 'React', icon: <FaReact /> },
       { name: 'Next.js', icon: <RiNextjsFill /> },
@@ -22,8 +20,6 @@ export const skills = [
   },
   {
     category: 'Backend',
-    icon: '⚙️',
-    color: 'from-blue-600 to-blue-800',
     items: [
       { name: 'Python', icon: <FaPython /> },
       { name: 'Golang', icon: <SiGo /> },
@@ -35,8 +31,6 @@ export const skills = [
   },
   {
     category: 'Mobile',
-    icon: '📱',
-    color: 'from-indigo-500 to-blue-700',
     items: [
       { name: 'Flutter', icon: <SiFlutter /> },
       { name: 'Kotlin', icon: <SiKotlin /> },
@@ -84,6 +78,7 @@ export const projects = [
   },
 ];
 
+export type Project = (typeof projects)[number];
 
 export const navItems = [
   {
@@ -91,35 +86,35 @@ export const navItems = [
     href: '#hero',
     ariaLabel: 'Home',
     rotation: -8,
-    bgColor: '#3b82f6',
-    textColor: '#ffffff',
-    hoverStyles: { bgColor: '#2563eb', textColor: '#ffffff' }
+    bgColor: '#18181b',
+    textColor: '#fafafa',
+    hoverStyles: { bgColor: '#1d4ed8', textColor: '#ffffff' }
   },
   {
     label: 'skills',
     href: '#skills',
     ariaLabel: 'Skills',
     rotation: 8,
-    bgColor: '#3b82f6',
-    textColor: '#ffffff',
-    hoverStyles: { bgColor: '#2563eb', textColor: '#ffffff' }
+    bgColor: '#18181b',
+    textColor: '#fafafa',
+    hoverStyles: { bgColor: '#1d4ed8', textColor: '#ffffff' }
   },
   {
     label: 'projects',
     href: '#projects',
     ariaLabel: 'Projects',
     rotation: -8,
-    bgColor: '#3b82f6',
-    textColor: '#ffffff',
-    hoverStyles: { bgColor: '#2563eb', textColor: '#ffffff' }
+    bgColor: '#18181b',
+    textColor: '#fafafa',
+    hoverStyles: { bgColor: '#1d4ed8', textColor: '#ffffff' }
   },
   {
     label: 'contact',
     href: 'mailto:hello@potah.dev',
     ariaLabel: 'Contact',
     rotation: 8,
-    bgColor: '#3b82f6',
-    textColor: '#ffffff',
-    hoverStyles: { bgColor: '#2563eb', textColor: '#ffffff' }
+    bgColor: '#18181b',
+    textColor: '#fafafa',
+    hoverStyles: { bgColor: '#1d4ed8', textColor: '#ffffff' }
   }
 ];

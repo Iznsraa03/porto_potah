@@ -5,17 +5,19 @@ import { skills } from '@/data';
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="relative bg-black" aria-labelledby="skills-heading">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-900/30 to-transparent" />
-
-      <div className="mx-auto max-w-6xl pt-24 px-6 sm:px-16">
-        <SectionTitle subtitle="What I Work With" titlePart1="Technical" titlePart2="Skills" />
+    <section id="skills" className="relative border-t border-hairline" aria-labelledby="skills-heading">
+      <div className="mx-auto max-w-6xl px-6 pt-24 sm:px-16">
+        <SectionTitle
+          id="skills-heading"
+          title="Skills"
+          subtitle="The languages, frameworks and services I use across web, backend and mobile."
+        />
       </div>
 
       <ScrollStackClient
         itemDistance={80}
-        itemStackDistance={35}
-        baseScale={0.8}
+        itemStackDistance={32}
+        baseScale={0.85}
         className="w-full mx-auto max-w-6xl"
         useWindowScroll={true}
       >
@@ -25,8 +27,6 @@ export function SkillsSection() {
           </ScrollStackItem>
         ))}
       </ScrollStackClient>
-
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-900/30 to-transparent" />
     </section>
   );
 }

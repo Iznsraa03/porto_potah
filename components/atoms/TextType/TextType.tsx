@@ -63,6 +63,7 @@ const TextType = <T extends ElementType = 'div'>({
   const [isDeleting, setIsDeleting] = useState(false);
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(!startOnVisible);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   const cursorRef = useRef<HTMLSpanElement>(null);
   const containerRef = useRef<HTMLElement>(null);
@@ -88,6 +89,15 @@ const TextType = <T extends ElementType = 'div'>({
     return textClasses[currentTextIndex % textClasses.length];
   };
 
+  // Respect prefers-reduced-motion: show the first sentence without typing or blinking
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   // IntersectionObserver for startOnVisible
   useEffect(() => {
     if (!startOnVisible || !containerRef.current) return;
@@ -107,21 +117,25 @@ const TextType = <T extends ElementType = 'div'>({
 
   // Cursor blink animation
   useEffect(() => {
-    if (showCursor && cursorRef.current) {
-      gsap.set(cursorRef.current, { opacity: 1 });
-      gsap.to(cursorRef.current, {
+    if (showCursor && cursorRef.current && !reduceMotion) {
+      const cursor = cursorRef.current;
+      gsap.set(cursor, { opacity: 1 });
+      const tween = gsap.to(cursor, {
         opacity: 0,
         duration: cursorBlinkDuration,
         repeat: -1,
         yoyo: true,
         ease: 'power2.inOut',
       });
+      return () => {
+        tween.kill();
+      };
     }
-  }, [showCursor, cursorBlinkDuration]);
+  }, [showCursor, cursorBlinkDuration, reduceMotion]);
 
   // Typing / deleting animation
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || reduceMotion) return;
 
     let timeout: ReturnType<typeof setTimeout>;
     const currentText = textArray[currentTextIndex];
@@ -185,6 +199,7 @@ const TextType = <T extends ElementType = 'div'>({
     loop,
     initialDelay,
     isVisible,
+    reduceMotion,
     reverseMode,
     variableSpeed,
     getRandomSpeed,
@@ -209,7 +224,7 @@ const TextType = <T extends ElementType = 'div'>({
       className={`text-type__content ${currentClass}`}
       style={currentColor ? { color: currentColor } : undefined}
     >
-      {displayedText || '\u200b'}
+      {(reduceMotion ? textArray[0] : displayedText) || '\u200b'}
     </span>,
     showCursor && (
       <span
