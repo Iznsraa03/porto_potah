@@ -2,11 +2,12 @@ type SectionTitleProps = {
   id: string;
   title: string;
   subtitle?: string;
+  className?: string;
 };
 
-export function SectionTitle({ id, title, subtitle }: SectionTitleProps) {
+export function SectionTitle({ id, title, subtitle, className = 'mb-12' }: SectionTitleProps) {
   return (
-    <div className="mb-12">
+    <div className={className}>
       <h2 id={id} className="text-3xl sm:text-4xl font-medium tracking-tight text-text-primary">
         {title}
       </h2>

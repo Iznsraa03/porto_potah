@@ -2,9 +2,9 @@ import { LanyardClient as Lanyard } from '@/components/ClientComponents';
 import { StatusBadge } from '@/components/atoms/Badge/Badge';
 import { Button } from '@/components/atoms/Button/Button';
 import { Spotify } from '@/components/Spotify';
-import TextType from '@/components/atoms/TextType/TextType';
+import SplitFlapText from '@/components/atoms/SplitFlapText/SplitFlapText';
 
-const roles = ['Backend engineer', 'Mobile developer', 'Fullstack web developer'];
+const roles = ['SOFTWARE ENGINEER', 'BACKEND ENGINEER', 'MOBILE DEVELOPER', 'WEB DEVELOPER'];
 
 export function HeroSection() {
   return (
@@ -16,24 +16,43 @@ export function HeroSection() {
       <div className="relative z-10 flex flex-1 flex-col justify-center px-6 py-16 sm:px-16 lg:max-w-[50%] lg:py-0">
         <StatusBadge />
 
-        <h1 className="text-5xl font-medium tracking-tight text-text-primary sm:text-6xl lg:text-7xl">
-          Hi, I&apos;m Potah
+        <h1 className="text-text-primary">
+          <span className="sr-only">Potah</span>
+          <SplitFlapText
+            aria-hidden="true"
+            text="POTAH"
+            padTo={5}
+            charset="alpha"
+            flipsPerChar={6}
+            flipDuration={0.1}
+            stagger={0.08}
+            tileStyle="board"
+            tileColor="#18181b"
+            textColor="#fafafa"
+            tileRadius={10}
+            gap={6}
+            depth={0.5}
+            glare={0}
+            fontSize="clamp(52px, 8vw, 96px)"
+          />
         </h1>
 
-        <p className="mt-4 text-xl text-text-secondary sm:text-2xl">
-          <span className="sr-only">{roles.join(', ')}</span>
-          <span aria-hidden="true">
-            <TextType
-              as="span"
-              text={roles}
-              typingSpeed={60}
-              deletingSpeed={30}
-              pauseDuration={2400}
-              showCursor={true}
-              cursorCharacter="_"
-              cursorClassName="text-text-muted"
-            />
-          </span>
+        <p className="mt-6 text-text-secondary">
+          <span className="sr-only">Software engineer: backend, mobile and web</span>
+          <SplitFlapText
+            aria-hidden="true"
+            words={roles}
+            padTo={17}
+            tileStyle="minimal"
+            textColor="currentColor"
+            charset="alpha"
+            flipsPerChar={4}
+            flipDuration={0.1}
+            stagger={0.03}
+            cycleDelay={3600}
+            gap={1}
+            fontSize="clamp(16px, 2vw, 22px)"
+          />
         </p>
 
         <p className="mt-6 max-w-md text-base leading-relaxed text-text-secondary">
