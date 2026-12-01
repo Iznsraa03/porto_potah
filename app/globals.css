@@ -63,6 +63,19 @@ body {
   }
 }
 
+/* Hero background scene fades out toward the text column */
+.hero-scene {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent 25%, #000 70%);
+}
+
+@media (min-width: 1024px) {
+  .hero-scene {
+    -webkit-mask-image: linear-gradient(to right, transparent 20%, #000 62%);
+    mask-image: linear-gradient(to right, transparent 20%, #000 62%);
+  }
+}
+
 /* Pinned project row: first and last panel line up with the page gutter (max-w-6xl + px-16) */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .projects-track {

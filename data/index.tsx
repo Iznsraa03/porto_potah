@@ -4,37 +4,59 @@ import { SiTailwindcss, SiTypescript, SiGo, SiSupabase, SiMysql, SiFlutter, SiKo
 import { RiNextjsFill } from 'react-icons/ri';
 import { IoLogoFirebase } from 'react-icons/io5';
 
-export const skills = [
+export type SkillItem = {
+  name: string;
+  icon: React.ReactNode;
+  /** What the tool is, in a few words. */
+  role: string;
+  /** Official site, used by the logo loop. */
+  href: string;
+  /** Brand color shown when the logo is hovered in the loop. */
+  brand?: string;
+  /** Project tag names that refer to this tool, when they differ from `name`. */
+  aliases?: string[];
+};
+
+export type SkillGroup = {
+  category: string;
+  summary: string;
+  items: SkillItem[];
+};
+
+export const skills: SkillGroup[] = [
   {
     category: 'Frontend',
+    summary: 'Interfaces for the web, from markup to typed React apps',
     items: [
-      { name: 'React', icon: <FaReact /> },
-      { name: 'Next.js', icon: <RiNextjsFill /> },
-      { name: 'HTML', icon: <FaHtml5 /> },
-      { name: 'CSS', icon: <FaCss3Alt /> },
-      { name: 'Bootstrap', icon: <FaBootstrap /> },
-      { name: 'Tailwind', icon: <SiTailwindcss /> },
-      { name: 'TypeScript', icon: <SiTypescript /> },
-      { name: 'JavaScript', icon: <FaJsSquare /> },
+      { name: 'React', icon: <FaReact />, role: 'Component-based UI library', href: 'https://react.dev', brand: '#61dafb' },
+      { name: 'Next.js', icon: <RiNextjsFill />, role: 'React framework, routing and rendering', href: 'https://nextjs.org', aliases: ['NextJS'] },
+      { name: 'TypeScript', icon: <SiTypescript />, role: 'JavaScript with static types', href: 'https://www.typescriptlang.org', brand: '#3178c6' },
+      { name: 'JavaScript', icon: <FaJsSquare />, role: 'Language of the browser', href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', brand: '#f7df1e' },
+      { name: 'Tailwind', icon: <SiTailwindcss />, role: 'Utility-first CSS', href: 'https://tailwindcss.com', brand: '#38bdf8' },
+      { name: 'Bootstrap', icon: <FaBootstrap />, role: 'CSS component framework', href: 'https://getbootstrap.com', brand: '#7952b3' },
+      { name: 'HTML', icon: <FaHtml5 />, role: 'Page structure and semantics', href: 'https://developer.mozilla.org/en-US/docs/Web/HTML', brand: '#e34f26' },
+      { name: 'CSS', icon: <FaCss3Alt />, role: 'Layout and styling', href: 'https://developer.mozilla.org/en-US/docs/Web/CSS', brand: '#2965f1' },
     ],
   },
   {
     category: 'Backend',
+    summary: 'APIs, data and automation behind the apps',
     items: [
-      { name: 'Python', icon: <FaPython /> },
-      { name: 'Golang', icon: <SiGo /> },
-      { name: 'Laravel', icon: <FaLaravel /> },
-      { name: 'Firebase', icon: <IoLogoFirebase /> },
-      { name: 'Supabase', icon: <SiSupabase /> },
-      { name: 'MySQL', icon: <SiMysql /> },
+      { name: 'Golang', icon: <SiGo />, role: 'APIs with Go Fiber', href: 'https://go.dev', brand: '#00add8', aliases: ['Go'] },
+      { name: 'Laravel', icon: <FaLaravel />, role: 'PHP framework, Laravel 12', href: 'https://laravel.com', brand: '#ff2d20' },
+      { name: 'Python', icon: <FaPython />, role: 'Scripting and automation', href: 'https://www.python.org', brand: '#ffd43b' },
+      { name: 'MySQL', icon: <SiMysql />, role: 'Relational database', href: 'https://www.mysql.com', brand: '#4479a1' },
+      { name: 'Supabase', icon: <SiSupabase />, role: 'Postgres backend, auth and storage', href: 'https://supabase.com', brand: '#3ecf8e' },
+      { name: 'Firebase', icon: <IoLogoFirebase />, role: 'Auth, database and hosting', href: 'https://firebase.google.com', brand: '#ffca28' },
     ],
   },
   {
     category: 'Mobile',
+    summary: 'Android and cross-platform apps',
     items: [
-      { name: 'Flutter', icon: <SiFlutter /> },
-      { name: 'Kotlin', icon: <SiKotlin /> },
-      { name: 'Java', icon: <FaJava /> },
+      { name: 'Flutter', icon: <SiFlutter />, role: 'Cross-platform apps from one codebase', href: 'https://flutter.dev', brand: '#54c5f8' },
+      { name: 'Kotlin', icon: <SiKotlin />, role: 'Native Android', href: 'https://kotlinlang.org', brand: '#7f52ff' },
+      { name: 'Java', icon: <FaJava />, role: 'Android and the JVM', href: 'https://dev.java', brand: '#f89820' },
     ],
   },
 ];
@@ -118,3 +140,11 @@ export const navItems = [
     hoverStyles: { bgColor: '#1d4ed8', textColor: '#ffffff' }
   }
 ];
+
+/** Short names of the projects whose tags mention this tool, e.g. "Comopay". */
+export function projectsUsing(item: SkillItem): string[] {
+  const names = [item.name, ...(item.aliases ?? [])].map((n) => n.toLowerCase());
+  return projects
+    .filter((project) => project.tags.some((tag) => names.includes(tag.toLowerCase())))
+    .map((project) => project.title.split(' - ')[0]);
+}

@@ -92,7 +92,7 @@ export function ProjectsSection() {
     return () => mm.revert();
   }, [total]);
 
-  // Sections above (the skill stack, the 3D hero) settle their height after mount,
+  // Sections above (the skill cards, the 3D hero) settle their height after mount,
   // so recompute pin positions when the page height changes.
   useEffect(() => {
     let frame = 0;
@@ -129,31 +129,30 @@ export function ProjectsSection() {
       <section id="projects" className="border-t border-hairline" aria-labelledby="projects-heading">
         <div
           ref={pinRef}
-          className="flex flex-col pt-24 lg:motion-safe:h-screen lg:motion-safe:justify-center lg:motion-safe:py-16"
+          className="flex flex-col pt-24 lg:motion-safe:h-screen lg:motion-safe:justify-center lg:motion-safe:py-12"
         >
-          <div className="mx-auto mb-12 flex w-full max-w-6xl items-end justify-between gap-8 px-6 sm:px-16 lg:motion-safe:mb-10">
-            <SectionTitle
-              id="projects-heading"
-              title="Projects"
-              subtitle="Things I have built and am building, from event tools to booking systems."
-              className=""
-            />
-
-            {total > 1 && (
-              <p className="hidden shrink-0 items-center gap-4 font-mono text-sm tabular-nums text-text-muted lg:motion-safe:flex" aria-hidden="true">
-                <span>
-                  <span ref={counterRef} className="text-text-primary">01</span> / {pad(total)}
-                </span>
-                <span className="relative h-px w-24 overflow-hidden bg-hairline-strong">
-                  <span
-                    ref={barRef}
-                    className="absolute inset-0 origin-left bg-text-primary"
-                    style={{ transform: 'scaleX(0.02)' }}
-                  />
-                </span>
-              </p>
-            )}
-          </div>
+          <SectionTitle
+            id="projects-heading"
+            title="Projects"
+            subtitle="Things I have built and am building, from event tools to booking systems."
+            className="mb-12 lg:motion-safe:mb-8"
+            aside={
+              total > 1 ? (
+                <p className="hidden shrink-0 items-center gap-4 font-mono text-sm tabular-nums text-text-muted lg:motion-safe:flex" aria-hidden="true">
+                  <span>
+                    <span ref={counterRef} className="text-text-primary">01</span> / {pad(total)}
+                  </span>
+                  <span className="relative h-px w-24 overflow-hidden bg-hairline-strong">
+                    <span
+                      ref={barRef}
+                      className="absolute inset-0 origin-left bg-text-primary"
+                      style={{ transform: 'scaleX(0.02)' }}
+                    />
+                  </span>
+                </p>
+              ) : undefined
+            }
+          />
 
           <div ref={viewportRef} className="w-full">
             <ol

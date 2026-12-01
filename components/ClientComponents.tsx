@@ -21,8 +21,8 @@ export const LanyardClient = dynamic(
   }
 );
 
-export const ShapeGridClient = dynamic(
-  () => import('@/components/organisms/ShapeGrid/ShapeGrid'),
+export const GradientASCIIClient = dynamic(
+  () => import('@/components/organisms/GradientASCII/GradientASCII'),
   { ssr: false }
 );
 
@@ -30,10 +30,3 @@ export const BubbleMenuClient = dynamic(
   () => import('@/components/organisms/BubbleMenu/BubbleMenu'),
   { ssr: false }
 );
-
-export const ScrollStackClient = dynamic(
-  () => import('@/components/organisms/ScrollStack/ScrollStack'),
-  { ssr: false }
-);
-
-export { ScrollStackItem } from '@/components/organisms/ScrollStack/ScrollStack';

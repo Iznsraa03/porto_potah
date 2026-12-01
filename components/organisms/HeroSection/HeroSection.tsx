@@ -1,4 +1,4 @@
-import { LanyardClient as Lanyard } from '@/components/ClientComponents';
+import { LanyardClient as Lanyard, GradientASCIIClient as GradientASCII } from '@/components/ClientComponents';
 import { StatusBadge } from '@/components/atoms/Badge/Badge';
 import { Button } from '@/components/atoms/Button/Button';
 import { Spotify } from '@/components/Spotify';
@@ -13,6 +13,33 @@ export function HeroSection() {
       className="relative flex min-h-screen flex-col overflow-hidden pt-24 lg:flex-row lg:pt-0"
       aria-label="Introduction"
     >
+      {/* Background scene: a field of code glyphs lit from below, behind the lanyard.
+          Masked away from the text column so copy keeps its contrast. */}
+      <div
+        aria-hidden="true"
+        className="hero-scene pointer-events-none absolute inset-0 z-0"
+      >
+        <GradientASCII
+          shape="rise"
+          colors={['#1e3a8a', '#2563eb', '#60a5fa', '#dbeafe']}
+          characters=" .:-=+<>/{}#"
+          cellSize={16}
+          density={0.7}
+          glyphOpacity={0.8}
+          gradientOpacity={0.3}
+          glow={0}
+          flicker={0.15}
+          softness={0.6}
+          scale={1.45}
+          flow={0.4}
+          speed={0.5}
+          grain={0.04}
+          clickEffect="none"
+          scrambleRadius={0.08}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+      </div>
+
       <div className="relative z-10 flex flex-1 flex-col justify-center px-6 py-16 sm:px-16 lg:max-w-[50%] lg:py-0">
         <StatusBadge />
 

@@ -1,0 +1,27 @@
+/* ScrollVelocity — adapted from React Bits (https://reactbits.dev), MIT.
+   Site changes: Geist at 500, no drop shadow, tight tracking only because the type is display size. */
+
+.parallax {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroller {
+  display: flex;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.scroller > span {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .scroller {
+    font-size: 5rem;
+  }
+}
